@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: frosty-mendeleev-e0d6fc998a-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-f9d107-coll-4f1247af5715421791ad7a8821346e8f/ # e.g. /infallible-naveen-... frosty-mendeleev-e0d6fc998a/
+  scaleTargetRef:
+    name: frosty-mendeleev-e0d6fc998a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: frosty-mendeleev-e0d6fc998a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
